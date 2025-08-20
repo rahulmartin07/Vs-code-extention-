@@ -1,0 +1,160 @@
+{
+  "name": "copilot-test-gen",
+  "displayName": "Copilot Test Generator",
+  "description": "Generate Playwright tests from Markdown specifications using OpenAI GPT models",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "testing",
+    "test-generation",
+    "openai",
+    "gpt",
+    "automation",
+    "markdown",
+    "e2e-testing"
+  ],
+  "engines": { 
+    "vscode": "^1.80.0",
+    "node": ">=16.0.0"
+  },
+  "categories": ["Testing", "Other"],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Copilot Test Generator",
+      "properties": {
+        "copilotTestGen.openaiApiKey": {
+          "type": "string",
+          "description": "OpenAI API key for test generation",
+          "default": "",
+          "markdownDescription": "Your OpenAI API key. Get one from [OpenAI's platform](https://platform.openai.com/api-keys). **Leave empty to use OPENAI_API_KEY environment variable.**"
+        },
+        "copilotTestGen.model": {
+          "type": "string",
+          "enum": ["gpt-4o-mini", "gpt-4o", "gpt-3.5-turbo"],
+          "default": "gpt-4o-mini",
+          "description": "OpenAI model to use for test generation",
+          "markdownDescription": "Choose the OpenAI model for generating tests. **gpt-4o-mini** is recommended for cost-effectiveness."
+        },
+        "copilotTestGen.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Controls randomness in AI output (0 = deterministic, 2 = very random)"
+        },
+        "copilotTestGen.maxTokens": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 100,
+          "maximum": 4000,
+          "description": "Maximum number of tokens in the generated response"
+        },
+        "copilotTestGen.outputDirectory": {
+          "type": "string",
+          "default": "tests",
+          "description": "Default directory for generated test files (relative to workspace root)"
+        },
+        "copilotTestGen.includeComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include explanatory comments in generated tests"
+        },
+        "copilotTestGen.autoOpenGenerated": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open generated test files in editor"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "copilotTestGen.generateTest",
+        "title": "Generate Playwright Test",
+        "category": "Copilot Test Gen",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "copilotTestGen.generateTestFromSelection",
+        "title": "Generate Test from Selection",
+        "category": "Copilot Test Gen",
+        "icon": "$(selection)"
+      },
+      {
+        "command": "copilotTestGen.openSettings",
+        "title": "Open Settings",
+        "category": "Copilot Test Gen",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "copilotTestGen.generateTest",
+          "when": "resourceExtname == .md",
+          "group": "copilotTestGen@1"
+        },
+        {
+          "command": "copilotTestGen.generateTestFromSelection",
+          "when": "resourceExtname == .md && editorHasSelection",
+          "group": "copilotTestGen@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "copilotTestGen.generateTest",
+          "when": "resourceExtname == .md",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "copilotTestGen.generateTest",
+          "when": "resourceExtname == .md"
+        },
+        {
+          "command": "copilotTestGen.generateTestFromSelection",
+          "when": "resourceExtname == .md && editorHasSelection"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "copilotTestGen.generateTest",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "resourceExtname == .md"
+      },
+      {
+        "command": "copilotTestGen.generateTestFromSelection",
+        "key": "ctrl+shift+alt+t",
+        "mac": "cmd+shift+alt+t",
+        "when": "resourceExtname == .md && editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "lint": "eslint . --ext .js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "openai": "^4.28.4",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.x",
+    "eslint": "^8.57.0",
+    "@vscode/vsce": "^2.24.0"
+  },
+  "extensionDependencies": []
+}
